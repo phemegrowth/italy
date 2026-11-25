@@ -18,24 +18,25 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body id="top">
+<div class="prog" aria-hidden="true"></div>
 <a class="skip" href="#main">Vai al contenuto</a>
 
 <header class="header">
   <div class="wrap header__in">
-    <a class="brand" href="#top" aria-label="Impresa Edile Agostinelli, inizio pagina">
+    <a class="brand" href="./index.html" aria-label="Impresa Edile Agostinelli, inizio pagina">
       <img src="./assets/logo.png" alt="Impresa Edile Agostinelli Eugenio" width="700" height="268">
     </a>
     <nav class="nav" id="menu" aria-label="Menu principale">
-      <a href="#servizi">Servizi</a>
-      <a href="#realizzazioni">Realizzazioni</a>
-      <a href="#famiglia">La famiglia</a>
-      <a href="#contatti">Contatti</a>
+      <a href="./servizi.html">Servizi</a>
+      <a href="./realizzazioni.html">Realizzazioni</a>
+      <a href="./chi-siamo.html">La famiglia</a>
+      <a href="./contatti.html">Contatti</a>
       <a class="nav__call" href="tel:+393337779038">Chiama 333 777 9038</a>
     </nav>
     <div class="header__end">
       <div class="lang" aria-label="Lingua">
-        <span class="lang__on" aria-current="true">IT</span>
-        <a href="#top" aria-disabled="true" class="lang__off" title="Versione inglese in arrivo">EN</a>
+        <button type="button" data-lang="it" class="is-on">IT</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
       <a class="btn btn--solid btn--sm header__cta magnet" href="tel:+393337779038">Chiama</a>
       <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Apri il menu"><span></span><span></span></button>
@@ -86,6 +87,7 @@
       <p class="eyebrow">01 · Servizi</p>
       <h2 id="h-serv" class="h2">Un'impresa sola, dalla prima pratica all'ultimo camion.</h2>
       <p class="lead">Voi scegliete la casa. Al resto pensiamo noi, con un gruppo di geometri e architetti che lavora con l'impresa.</p>
+      <p class="more"><a class="link" href="./servizi.html">Tutti i servizi nel dettaglio</a></p>
     </div>
     <ol class="svc">
       <li class="svc__it r"><span class="svc__n">01</span><div><h3>Nuove costruzioni</h3><p>Villette con il box auto a fianco della casa, box interrati, spogliatoi per impianti sportivi.</p></div></li>
@@ -97,6 +99,8 @@
     </ol>
   </div>
 </section>
+
+<div class="marq" aria-hidden="true"><div class="marq__in"><span>Costruzioni</span><span>Ristrutturazioni</span><span>Pratiche</span><span>Smaltimento</span><span>Piscine</span><span>Negozi</span><span>Costruzioni</span><span>Ristrutturazioni</span><span>Pratiche</span><span>Smaltimento</span><span>Piscine</span><span>Negozi</span></div></div>
 
 <section class="scene" id="realizzazioni" data-scene aria-labelledby="h-scene">
   <div class="scene__in">
@@ -118,6 +122,7 @@
       <p class="scene__count"><span data-count>01</span><small> / 06</small></p>
       <div class="scene__bar" aria-hidden="true"><span data-bar></span></div>
       <p class="scene__note">Foto e render dei nostri cantieri. Altri lavori: Cantiere Azzano San Paolo, spogliatoi V.D.M. a Cologno al Serio, spogliatoi impianti sportivi a Stezzano, parquet in bamboo.</p>
+      <p class="scene__more"><a class="link link--light" href="./realizzazioni.html">Vedi tutte le realizzazioni</a></p>
     </div>
   </div>
 </section>
@@ -132,6 +137,7 @@
         <p>È la migliore impresa edile della Bergamasca. Il numero uno.</p>
         <footer>Angelo Francesco M., recensione Google</footer>
       </blockquote>
+      <p class="more r"><a class="link" href="./chi-siamo.html">La storia dell'impresa</a></p>
     </div>
     <ol class="timeline" data-steps>
       <li class="tl r"><span class="tl__y">Prima</span><h3>L'impresa del padre</h3><p>Anni di lavoro insieme, in cantiere, tra costruzioni e ristrutturazioni.</p></li>
@@ -142,17 +148,38 @@
   </div>
 </section>
 
-<section class="steps-sec" aria-labelledby="h-360">
+<section class="nots" aria-labelledby="h-360">
   <div class="wrap">
-    <div class="steps-sec__head r">
-      <p class="eyebrow">04 · Il servizio a 360°</p>
-      <h2 id="h-360" class="h2">Tre cose che non dovrete fare voi.</h2>
+    <div class="nots__head r">
+      <p class="eyebrow eyebrow--light">04 · Il servizio a 360°</p>
+      <h2 id="h-360" class="h2 h2--light">Tre cose che non dovrete fare voi.</h2>
     </div>
-    <div class="three">
-      <article class="three__it r"><span class="three__n">1</span><h3>Correre in comune</h3><p>Le pratiche burocratiche le sbrighiamo noi.</p></article>
-      <article class="three__it r"><span class="three__n">2</span><h3>Coordinare le ditte</h3><p>Costruzione e ristrutturazione con un'unica impresa.</p></article>
-      <article class="three__it r"><span class="three__n">3</span><h3>Pensare ai calcinacci</h3><p>Trasporto e smaltimento dei residui compresi.</p></article>
-    </div>
+    <ol class="nots__list">
+      <li class="not" data-not>
+        <span class="not__n" aria-hidden="true">01</span>
+        <h3 class="not__t"><span>Correre in comune</span></h3>
+        <div class="not__we">
+          <svg class="not__ck" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 14-15"/></svg>
+          <div><b>Ci pensiamo noi</b><p>Le pratiche burocratiche le sbrighiamo noi.</p></div>
+        </div>
+      </li>
+      <li class="not" data-not>
+        <span class="not__n" aria-hidden="true">02</span>
+        <h3 class="not__t"><span>Coordinare le ditte</span></h3>
+        <div class="not__we">
+          <svg class="not__ck" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 14-15"/></svg>
+          <div><b>Ci pensiamo noi</b><p>Costruzione e ristrutturazione con un'unica impresa.</p></div>
+        </div>
+      </li>
+      <li class="not" data-not>
+        <span class="not__n" aria-hidden="true">03</span>
+        <h3 class="not__t"><span>Pensare ai calcinacci</span></h3>
+        <div class="not__we">
+          <svg class="not__ck" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M14 25l7 7 14-15"/></svg>
+          <div><b>Ci pensiamo noi</b><p>Trasporto e smaltimento dei residui compresi.</p></div>
+        </div>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -169,12 +196,12 @@
         <li><span>Sede</span>Via Madre Ignazia Isacchi 6, 24040 Stezzano (BG)</li>
       </ul>
       <div class="map">
-        <svg class="map__grid" viewBox="0 0 400 220" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><path d="M0 80H400M0 170H400M70 0V220M200 0V220M320 0V220M0 30 400 200"/><circle cx="200" cy="124" r="9"/></svg>
-        <p class="map__addr"><b>Impresa Edile Agostinelli</b><br>Via Madre Ignazia Isacchi 6, Stezzano</p>
-        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Madre%20Ignazia%20Isacchi%206%2C%2024040%20Stezzano%20BG" target="_blank" rel="noopener">Apri in Google Maps</a>
+        <iframe class="map__frame" title="Mappa: Via Madre Ignazia Isacchi 6, Stezzano" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Via%20Madre%20Ignazia%20Isacchi%206%2C%2024040%20Stezzano%20BG&amp;z=15&amp;output=embed"></iframe>
+        <div class="map__bar"><p class="map__addr"><b>Impresa Edile Agostinelli</b><br>Via Madre Ignazia Isacchi 6, Stezzano</p>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Madre%20Ignazia%20Isacchi%206%2C%2024040%20Stezzano%20BG" target="_blank" rel="noopener">Apri in Google Maps</a></div>
       </div>
     </div>
-    <form class="form r" name="enquiry-impresa-edile-agostinelli-eugenio" method="POST" action="./thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <form class="form r" name="enquiry-impresa-edile-agostinelli-eugenio" action="./thanks.html" data-form novalidate>
       <input type="hidden" name="form-name" value="enquiry-impresa-edile-agostinelli-eugenio">
       <p class="hp"><label>Non compilare <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="field">
@@ -233,8 +260,7 @@
     </div>
     <div class="footer__legal">
       <p>© <span data-year>2026</span> Impresa Edile Agostinelli Eugenio</p>
-      <p><a href="#top">Privacy</a> · <a href="#top">Cookie</a></p>
-      <p>Foto: realizzazioni dal sito dell'impresa; altre foto indicative Unsplash. <a href="https://phemegrowth.com" target="_blank" rel="noopener">Sito di Pheme Growth</a></p>
+            <p>Foto: realizzazioni dal sito dell'impresa; altre foto indicative Unsplash. <a href="https://phemegrowth.com" target="_blank" rel="noopener">Sito di Pheme Growth</a></p>
     </div>
   </div>
 </footer>
@@ -251,6 +277,7 @@
 
 <script src="./assets/js/gsap.min.js"></script>
 <script src="./assets/js/ScrollTrigger.min.js"></script>
+<script src="./i18n.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>

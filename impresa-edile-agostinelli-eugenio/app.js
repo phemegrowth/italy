@@ -4,18 +4,22 @@
 (function () {
   'use strict';
   var d = document, html = d.documentElement;
+  var T = function (x) { return window.I18N ? window.I18N.t(x) : x; };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   html.classList.remove('no-js');
   html.classList.add('js');
   if (reduce) html.classList.add('is-ready');
   else requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('is-ready'); }); });
+  setTimeout(function () { html.classList.add('is-ready'); }, 600);
 
   /* header + phone bar */
   var header = d.querySelector('.header'), hero = d.querySelector('.hero'), mbar = d.querySelector('.mbar');
+  var prog = d.querySelector('.prog');
   function onScroll() {
     var y = window.scrollY;
+    if (prog) prog.style.setProperty('--sp', (y / Math.max(1, d.documentElement.scrollHeight - window.innerHeight)).toFixed(4));
     header.classList.toggle('is-small', y > 40);
-    if (mbar) mbar.classList.toggle('is-on', y > hero.offsetHeight * 0.7);
+    if (mbar) mbar.classList.toggle('is-on', y > (hero ? hero.offsetHeight * 0.7 : 200));
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -25,15 +29,21 @@
   function setMenu(open) {
     menu.classList.toggle('is-open', open);
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    burger.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
+    burger.setAttribute('aria-label', T(open ? 'Chiudi il menu' : 'Apri il menu'));
     d.body.style.overflow = open ? 'hidden' : '';
   }
   burger.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); burger.focus(); } });
 
-  /* language switch placeholder */
-  d.querySelectorAll('[aria-disabled="true"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); }); });
+  /* language switch (IT / EN, remembered) */
+  d.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!window.I18N) return;
+      window.I18N.set(b.getAttribute('data-lang'));
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    });
+  });
 
   /* anchors with header offset */
   d.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -63,21 +73,32 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     els.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) cb(el); else io.observe(el); });
   }
-  reveal(d.querySelectorAll('.r'), function (el) { el.classList.add('is-in'); });
+  reveal(d.querySelectorAll('.r, [data-not]'), function (el) { el.classList.add('is-in'); });
 
-  /* hero strip drifts left as you scroll */
+  /* hero photos: each card moves up or down a little with scroll (they stay in their own column, never behind the headline) */
   var strip = d.querySelector('[data-reel]');
   if (strip && !reduce) {
-    var rt = false;
+    var rc = strip.querySelectorAll('.reel__card'), rt = false;
     window.addEventListener('scroll', function () {
       if (rt) return; rt = true;
       requestAnimationFrame(function () {
         rt = false;
         var y = window.scrollY;
-        if (y < window.innerHeight * 1.6) strip.style.transform = 'translate3d(' + (-y * 0.35).toFixed(1) + 'px,0,0)';
+        if (y > window.innerHeight * 1.4) return;
+        rc.forEach(function (c, i) { c.style.setProperty('--py', (y * (i % 2 ? 0.07 : -0.11)).toFixed(1) + 'px'); });
       });
     }, { passive: true });
   }
+
+  /* project filter */
+  var chips = d.querySelectorAll('[data-filter]');
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      var f = ch.getAttribute('data-filter');
+      chips.forEach(function (o) { o.classList.toggle('is-on', o === ch); o.setAttribute('aria-pressed', o === ch ? 'true' : 'false'); });
+      d.querySelectorAll('[data-cat]').forEach(function (w) { w.classList.toggle('is-off', f !== 'all' && w.getAttribute('data-cat').indexOf(f) < 0); });
+    });
+  });
 
   /* process line draws with scroll */
   d.querySelectorAll('[data-steps]').forEach(function (l) {
@@ -105,7 +126,7 @@
   }
 
   /* form validation */
-  var form = d.querySelector('form[data-netlify]');
+  var form = d.querySelector('form[data-form]');
   if (form) {
     var msgs = { name: 'Indicate nome e cognome.', phone: 'Indicate un numero per richiamarvi.', email: 'Indicate un indirizzo email valido.', message: 'Descrivete in due righe il lavoro.' };
     var req = form.querySelectorAll('[required]');
@@ -115,7 +136,7 @@
       if (ok && f.type === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
       if (ok && f.type === 'tel') ok = v.replace(/\D/g, '').length >= 9;
       w.classList.toggle('has-err', !ok);
-      err.textContent = ok ? '' : (msgs[f.name] || 'Campo obbligatorio.');
+      err.textContent = ok ? '' : T(msgs[f.name] || 'Campo obbligatorio.');
       f.setAttribute('aria-invalid', ok ? 'false' : 'true');
       return ok;
     };
@@ -123,7 +144,9 @@
     form.addEventListener('submit', function (e) {
       var first = null;
       req.forEach(function (f) { if (!check(f) && !first) first = f; });
-      if (first) { e.preventDefault(); first.focus(); }
+      e.preventDefault();
+      if (first) { first.focus(); return; }
+      window.location.href = form.getAttribute('action');
     });
   }
   d.querySelectorAll('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
@@ -132,7 +155,7 @@
   var started = false;
   function start() {
     if (started) return; started = true;
-    if (reduce || !window.gsap || !window.ScrollTrigger) { html.classList.add('no-st'); return; }
+    if (reduce || !window.gsap || !window.ScrollTrigger || !d.querySelector('[data-scene]')) { html.classList.add('no-st'); return; }
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
     html.classList.add('st-on');
