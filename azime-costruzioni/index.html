@@ -16,21 +16,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./styles.css">
+<script>try{if(sessionStorage.getItem('azw'))document.documentElement.classList.add('wiping')}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
 
 <header class="header">
   <div class="wrap header__in">
-    <a class="brand" href="#top" aria-label="AZIME Costruzioni, inizio pagina">
+    <a class="brand" href="./index.html" aria-label="AZIME Costruzioni, inizio pagina">
       <svg class="brand__a" viewBox="0 0 60 50" aria-hidden="true"><path d="M27 0h12l21 50H48z"/><path d="M25 3l6 13-14 34H5z"/></svg>
       <span class="brand__txt"><b>AZIME</b><small>Costruzioni S.r.l.</small></span>
     </a>
     <nav class="nav" aria-label="Menu principale">
-      <a href="#lavori">Lavori</a>
-      <a href="#pavimento">Impianto a pavimento</a>
-      <a href="#servizi">Servizi</a>
-      <a href="#contatti" class="nav__cta">Contatti</a>
+      <a href="./lavori.html">Lavori</a>
+      <a href="./impianto-a-pavimento.html">Impianto a pavimento</a>
+      <a href="./servizi.html">Servizi</a>
+      <a href="./contatti.html" class="nav__cta">Contatti</a>
     </nav>
     <div class="header__tools">
       <span class="lang" aria-disabled="true" title="La versione inglese arriva in seguito"><b>IT</b><span>EN</span></span>
@@ -41,10 +42,10 @@
 
 <div class="menu" id="menu" aria-hidden="true">
   <nav class="menu__in" aria-label="Menu">
-    <a href="#lavori"><i>01</i>Lavori</a>
-    <a href="#pavimento"><i>02</i>Impianto a pavimento</a>
-    <a href="#servizi"><i>03</i>Servizi</a>
-    <a href="#contatti"><i>04</i>Contatti</a>
+    <a href="./lavori.html"><i>01</i>Lavori</a>
+    <a href="./impianto-a-pavimento.html"><i>02</i>Impianto a pavimento</a>
+    <a href="./servizi.html"><i>03</i>Servizi</a>
+    <a href="./contatti.html"><i>04</i>Contatti</a>
   </nav>
   <div class="menu__foot">
     <a class="btn btn--y" href="tel:+393496335647">Chiama 349 633 5647</a>
@@ -101,7 +102,7 @@
       <p class="r">Lavoriamo anche dove la gente abita: condomini, cortili, case del centro. Le macerie scendono dallo scivolo, non dalle scale.</p>
     </div>
     <div class="gal">
-      <figure class="gal__big r"><img data-gal-main src="./assets/img/cortile.jpg" width="1050" height="1400" alt="Scivolo giallo per lo scarico delle macerie lungo un condominio, visto dal cortile" loading="lazy"><figcaption data-gal-cap>Condominio: scarico macerie dal cortile</figcaption></figure>
+      <figure class="gal__big rc"><img data-gal-main src="./assets/img/cortile.jpg" width="1050" height="1400" alt="Scivolo giallo per lo scarico delle macerie lungo un condominio, visto dal cortile" loading="lazy"><figcaption data-gal-cap>Condominio: scarico macerie dal cortile</figcaption></figure>
       <div class="gal__thumbs r" role="list">
         <button type="button" class="is-on" role="listitem" data-src="./assets/img/cortile.jpg" data-cap="Condominio: scarico macerie dal cortile" data-alt="Scivolo giallo per lo scarico delle macerie lungo un condominio, visto dal cortile"><img src="./assets/img/cortile.jpg" width="1050" height="1400" alt="" loading="lazy"><span>Cortile</span></button>
         <button type="button" role="listitem" data-src="./assets/img/scarico.jpg" data-cap="Lo scivolo agganciato al balcone" data-alt="Scivolo giallo agganciato alla ringhiera di un balcone, con il cassone nel cortile"><img src="./assets/img/scarico.jpg" width="1050" height="1400" alt="" loading="lazy"><span>Balcone</span></button>
@@ -109,6 +110,7 @@
         <button type="button" role="listitem" data-src="./assets/img/tetto.jpg" data-cap="Tetto in coppi nel centro storico" data-alt="Tetto in coppi su una casa del centro storico di Verona"><img src="./assets/img/tetto.jpg" width="1600" height="1202" alt="" loading="lazy"><span>Tetto</span></button>
       </div>
     </div>
+    <p class="more r"><a class="btn btn--line" href="./lavori.html">Tutti i lavori</a></p>
   </div>
 </section>
 
@@ -150,20 +152,21 @@
     <div class="svc__side">
       <p class="label">03 · Servizi</p>
       <h2 id="svc-h" class="r">Dal tetto al pavimento.</h2>
-      <a class="btn btn--line r" href="#contatti">Chiedete un sopralluogo</a>
+      <div class="svc__pic r" aria-hidden="true"><img src="./assets/img/cortile.jpg" alt="" loading="lazy" class="is-on"><img src="./assets/img/tetto.jpg" alt="" loading="lazy"><img src="./assets/img/parquet.jpg" alt="" loading="lazy"><img src="./assets/img/furgone.jpg" alt="" loading="lazy"><span>01</span></div>
+      <a class="btn btn--line r" href="./contatti.html">Chiedete un sopralluogo</a>
     </div>
     <ol class="svc__list">
-      <li class="r"><span>01</span><div><h3>Ristrutturazioni in condominio</h3><p>Appartamenti rifatti dentro palazzi abitati: demolizioni, scarico macerie con lo scivolo, impianti, finiture.</p></div></li>
-      <li class="r"><span>02</span><div><h3>Tetti e coperture</h3><p>Coperture in coppi, anche sulle case del centro storico.</p></div></li>
-      <li class="r"><span>03</span><div><h3>Impianti a pavimento fresati</h3><p>Riscaldamento a pavimento a basso spessore, fresato nel massetto esistente.</p></div></li>
-      <li class="r"><span>04</span><div><h3>Opere edili in cantiere</h3><p>Lavori edili anche su cantieri di nuova costruzione.</p></div></li>
+      <li class="sv"><a href="./servizi.html#s1"><span>01</span><div><h3>Ristrutturazioni in condominio</h3><p>Appartamenti rifatti dentro palazzi abitati: demolizioni, scarico macerie con lo scivolo, impianti, finiture.</p></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+      <li class="sv"><a href="./servizi.html#s2"><span>02</span><div><h3>Tetti e coperture</h3><p>Coperture in coppi, anche sulle case del centro storico.</p></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+      <li class="sv"><a href="./servizi.html#s3"><span>03</span><div><h3>Impianti a pavimento fresati</h3><p>Riscaldamento a pavimento a basso spessore, fresato nel massetto esistente.</p></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
+      <li class="sv"><a href="./servizi.html#s4"><span>04</span><div><h3>Opere edili in cantiere</h3><p>Lavori edili anche su cantieri di nuova costruzione.</p></div><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li>
     </ol>
   </div>
 </section>
 
 <section class="about" aria-labelledby="about-h">
   <div class="about__in">
-    <div class="about__img"><img src="./assets/img/furgone.jpg" width="1400" height="934" alt="Furgone nero di AZIME Costruzioni con la A gialla, davanti a un cantiere" loading="lazy"></div>
+    <div class="about__img rc"><img src="./assets/img/furgone.jpg" width="1400" height="934" alt="Furgone nero di AZIME Costruzioni con la A gialla, davanti a un cantiere" loading="lazy"></div>
     <div class="about__txt">
       <h2 id="about-h" class="r">Un'impresa di Verona.</h2>
       <p class="r">AZIME Costruzioni è una S.r.l. con sede in Via Rovereto 10, a Borgo Trento. Ci riconoscete in cantiere: il furgone nero con la A gialla.</p>
@@ -172,48 +175,13 @@
   </div>
 </section>
 
-<section class="steps" aria-labelledby="steps-h">
-  <div class="wrap">
-    <p class="label">04 · Come si parte</p>
-    <h2 id="steps-h" class="r">Tre passaggi, poi il cantiere.</h2>
-    <ol class="steps__list" data-steps>
-      <li class="step"><b>1</b><h3>Telefonata o WhatsApp</h3><p>Ci dite che lavoro avete in mente. Bastano due foto.</p></li>
-      <li class="step"><b>2</b><h3>Sopralluogo</h3><p>Veniamo a vedere, misuriamo, guardiamo accessi e condominio.</p></li>
-      <li class="step"><b>3</b><h3>Preventivo scritto</h3><p>Lavori, materiali e tempi su carta, prima di cominciare.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="contact" id="contatti" aria-labelledby="contact-h">
-  <div class="wrap contact__grid">
-    <div class="contact__info">
-      <p class="label">05 · Contatti</p>
-      <h2 id="contact-h" class="r">Raccontateci il lavoro.</h2>
+<section class="cta" aria-labelledby="cta-h">
+  <div class="wrap cta__in">
+    <h2 id="cta-h" class="r">Avete un lavoro in mente?</h2>
+    <div class="cta__act">
       <a class="bignum" href="tel:+393496335647"><small>Telefono e WhatsApp</small><b>349 633 5647</b></a>
-      <ul class="contact__list">
-        <li><span>Sede</span>Via Rovereto 10, 37126 Verona</li>
-        <li><span>Orari</span>apertura alle 8:00</li>
-      </ul>
-      <div class="map">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 70 Q60 40 110 75 T200 55" fill="none" stroke="currentColor" stroke-width="10" opacity=".22"/><path d="M20 0 L80 120 M140 0 L95 120 M0 30 L200 95" stroke="currentColor" stroke-width="1.2" opacity=".35"/><circle cx="88" cy="58" r="7"/></svg>
-        <p><b>Via Rovereto 10</b><br>Borgo Trento, 37126 Verona</p>
-        <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=AZIME%20Costruzioni%20Via%20Rovereto%2010%20Verona" target="_blank" rel="noopener">Apri in Google Maps</a>
-      </div>
+      <a class="btn btn--ink magnet" href="./contatti.html">Chiedete un sopralluogo</a>
     </div>
-    <form class="form" name="enquiry-azime-costruzioni" method="POST" action="./thanks.html" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="enquiry-azime-costruzioni">
-      <p class="hp"><label>Non compilare <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-      <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="f-phone">Telefono</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
-      <div class="field"><label for="f-type">Tipo di lavoro</label>
-        <select id="f-type" name="tipo-lavoro">
-          <option>Ristrutturazione appartamento</option><option>Tetto o copertura</option><option>Impianto a pavimento</option><option>Nuova costruzione</option><option>Altro</option>
-        </select></div>
-      <div class="field"><label for="f-msg">Due righe sul lavoro</label><textarea id="f-msg" name="message" rows="4" required></textarea><span class="err" aria-live="polite"></span></div>
-      <button class="btn btn--y magnet" type="submit">Invia la richiesta</button>
-      <p class="form__note">Vi richiamiamo noi. I dati servono solo per rispondervi.</p>
-    </form>
   </div>
 </section>
 
@@ -230,7 +198,7 @@
       </div>
     </div>
     <div class="footer__legal">
-      <a href="#">Privacy</a><a href="#">Cookie</a>
+      <a href="./lavori.html">Lavori</a><a href="./servizi.html">Servizi</a><a href="./contatti.html">Contatti</a><a href="#">Privacy</a><a href="#">Cookie</a>
       <span>© <span data-year>2026</span></span>
       <a href="https://phemegrowth.com" target="_blank" rel="noopener">Sito di Pheme Growth</a>
     </div>

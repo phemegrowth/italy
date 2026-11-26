@@ -8,7 +8,32 @@
   html.classList.remove('no-js');
   html.classList.add('js');
   if (reduce) html.classList.add('rm', 'is-ready');
+  else if (html.classList.contains('wiping')) {
+    /* arriving from another page: lift the yellow panel, then play the entrance */
+    requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('wipe-out'); }); });
+    setTimeout(function () { html.classList.add('is-ready'); }, 260);
+    setTimeout(function () { html.classList.remove('wiping', 'wipe-out'); }, 900);
+  }
   else requestAnimationFrame(function () { requestAnimationFrame(function () { html.classList.add('is-ready'); }); });
+  try { sessionStorage.removeItem('azw'); } catch (e) {}
+  if (reduce) html.classList.remove('wiping');
+
+  /* page-to-page wipe on internal links */
+  if (!reduce) {
+    var wipe = d.createElement('div'); wipe.className = 'wipe'; wipe.setAttribute('aria-hidden', 'true'); body.appendChild(wipe);
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      var h = a.getAttribute('href');
+      if (!/^\.\/[\w-]*(\.html)?(#[\w-]+)?$/.test(h)) return;
+      if (a.pathname === location.pathname && a.hash) return;
+      e.preventDefault();
+      try { sessionStorage.setItem('azw', '1'); } catch (er) {}
+      wipe.classList.add('is-on');
+      setTimeout(function () { location.href = a.href; }, 430);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { wipe.classList.remove('is-on'); html.classList.remove('wiping', 'wipe-out'); } });
+  }
 
   var header = d.querySelector('.header'), mbar = d.querySelector('.mbar'), hero = d.querySelector('.hero');
   function onScroll() {
@@ -58,7 +83,32 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     els.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) cb(el); else io.observe(el); });
   }
-  reveal(d.querySelectorAll('.r'), function (el) { el.classList.add('is-in'); });
+  /* headings rise word by word behind a mask (words are inline-block, so wrapping stays natural) */
+  if (!reduce) d.querySelectorAll('h2.r').forEach(function (h) {
+    var words = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.textContent = '';
+    words.forEach(function (w, i) {
+      var o = d.createElement('span'), s = d.createElement('span');
+      o.className = 'w'; o.setAttribute('aria-hidden', 'true'); s.textContent = w; s.style.transitionDelay = (i * 70) + 'ms';
+      o.appendChild(s); h.appendChild(o);
+      if (i < words.length - 1) h.appendChild(d.createTextNode(' '));
+    });
+    h.classList.add('split');
+  });
+  reveal(d.querySelectorAll('.r, .rc, .sv'), function (el) { el.classList.add('is-in'); });
+
+  /* services: the side photo follows the row under the pointer */
+  var pics = d.querySelectorAll('.svc__pic img'), picN = d.querySelector('.svc__pic span');
+  if (pics.length) d.querySelectorAll('.sv').forEach(function (li, i) {
+    function on() {
+      if (pics[i].classList.contains('is-on')) return;
+      pics.forEach(function (im) { im.classList.remove('was'); if (im.classList.contains('is-on')) { im.classList.remove('is-on'); im.classList.add('was'); } });
+      pics[i].classList.add('is-on');
+      if (picN) picN.textContent = '0' + (i + 1);
+    }
+    li.addEventListener('mouseenter', on); li.addEventListener('focusin', on);
+  });
 
   function onFrameScroll(fn) {
     var t = false;
@@ -68,7 +118,7 @@
 
   /* gallery: thumbs swap the big photo */
   var gMain = d.querySelector('[data-gal-main]'), gCap = d.querySelector('[data-gal-cap]');
-  d.querySelectorAll('.gal__thumbs button').forEach(function (b, i, all) {
+  if (gMain) d.querySelectorAll('.gal__thumbs button').forEach(function (b, i, all) {
     b.addEventListener('click', function () {
       all.forEach(function (x) { x.classList.toggle('is-on', x === b); });
       gMain.style.opacity = 0;
@@ -121,7 +171,9 @@
     form.addEventListener('submit', function (e) {
       var first = null;
       req.forEach(function (f) { if (!check(f) && !first) first = f; });
-      if (first) { e.preventDefault(); first.focus(); }
+      e.preventDefault(); /* static hosting: no POST, go to the thank-you page */
+      if (first) { first.focus(); return; }
+      location.href = form.getAttribute('action');
     });
   }
   d.querySelectorAll('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
@@ -141,7 +193,7 @@
     cur.textContent = '0' + (i + 1);
   }
   /* step boundaries in timeline time */
-  var marks = [0, 1.4, 2.6, 3.8, 4.4];
+  var marks = [0, .5, 1.9, 3.3, 4.1];
   function build() {
     var phone = window.innerWidth <= 700;
     var gl = groove.getTotalLength(), pl = pipe.getTotalLength();
@@ -149,26 +201,27 @@
     gsap.set(pipe, { strokeDasharray: pl, strokeDashoffset: pl });
     gsap.set(q('.plan__skim'), { opacity: 0 });
     gsap.set(q('.plan__floor'), { clipPath: 'inset(0% 0% 0% 100%)' });
-    gsap.set(q('.floor__head, .floor__plan, .floor__steps, .floor__bar'), { opacity: 0, y: 30 });
+    /* the scene arrives on its own as the section comes up; the scroll only drives the layers once the whole plan is pinned on screen */
+    gsap.from(q('.floor__head, .floor__plan, .floor__steps, .floor__bar'), { opacity: 0, y: 36, duration: .8, stagger: .1, ease: 'power2.out',
+      scrollTrigger: { trigger: scene, start: 'top 65%', once: true } });
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: scene, start: 'top top', end: phone ? '+=190%' : '+=260%', pin: scene.querySelector('.floor__pin'), scrub: .5, anticipatePin: 1,
+        trigger: scene, start: 'top top', end: phone ? '+=230%' : '+=300%', pin: scene.querySelector('.floor__pin'), scrub: .5, anticipatePin: 1,
         onUpdate: function (st) {
           var t = st.progress * tl.duration(), i = 0;
           marks.forEach(function (m, k) { if (t >= m) i = k; });
           setI(i);
-          bar.style.setProperty('--p', Math.max(0.02, st.progress).toFixed(3));
+          bar.style.setProperty('--p', Math.max(0.02, Math.min(1, t / 5.1)).toFixed(3));
         },
         onToggle: function (st) { body.classList.toggle('in-scene', st.isActive); }
       }
     });
-    tl.to(q('.floor__head, .floor__plan, .floor__steps, .floor__bar'), { opacity: 1, y: 0, duration: .6, stagger: .1, ease: 'power2.out' }, 0)
-      .to(groove, { strokeDashoffset: 0, duration: 1.2 }, 1.4)
-      .to(pipe, { strokeDashoffset: 0, duration: 1.2 }, 2.6)
-      .to(q('.plan__skim'), { opacity: .35, duration: .6 }, 3.8)
-      .to(q('.plan__floor'), { clipPath: 'inset(0% 0% 0% 52%)', duration: 1, ease: 'power1.inOut' }, 4.4)
-      .to({}, { duration: .5 });
+    tl.to(groove, { strokeDashoffset: 0, duration: 1.2 }, .5)
+      .to(pipe, { strokeDashoffset: 0, duration: 1.2 }, 1.9)
+      .to(q('.plan__skim'), { opacity: .35, duration: .6 }, 3.3)
+      .to(q('.plan__floor'), { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'power1.inOut' }, 4.1)
+      .to({}, { duration: 1.2 }); /* hold: the finished floor stays fully on screen before the page moves on */
   }
   var started = false;
   function start() { if (started) return; started = true; build(); ScrollTrigger.refresh(); }
