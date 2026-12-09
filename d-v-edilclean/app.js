@@ -72,6 +72,7 @@
   /* phone contact bar: after the hero, hidden in the contact section and while the scene is pinned */
   var pbar = d.querySelector('.pbar'), hero = d.querySelector('.hero'), contact = d.getElementById('contatti'), scenePinned = false;
   function pb() {
+    if (!pbar || !hero || !contact) return;
     var past = hero.getBoundingClientRect().bottom < 0;
     var cr = contact.getBoundingClientRect(), inContact = cr.top < window.innerHeight * 0.6 && cr.bottom > 0;
     pbar.classList.toggle('is-on', past && !scenePinned && !inContact);
@@ -95,19 +96,37 @@
       return ok;
     };
     fields.forEach(function (f) { f.addEventListener('blur', function () { if (f.value) check(f); }); });
+    var consent = form.querySelector('input[name="privacy"]'), cErr = form.querySelector('.err--consent');
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
       var first = null;
       fields.forEach(function (f) { if (!check(f) && !first) first = f; });
-      if (first) { e.preventDefault(); first.focus(); }
+      if (consent && !consent.checked) { if (cErr) cErr.textContent = 'Serve la presa visione della privacy.'; if (!first) first = consent; }
+      else if (cErr) cErr.textContent = '';
+      if (first) { first.focus(); return; }
+      /* no form backend on this host: the request is handed to the thanks page, which sends it by WhatsApp or email */
+      var v = function (n) { var el = form.querySelector('[name="' + n + '"]'); return el ? el.value.trim() : ''; };
+      var txt = 'Richiesta dal sito D&V Edilclean\nLavoro: ' + v('type') + '\nNome: ' + v('name') + '\nTelefono: ' + v('phone') + '\nEmail: ' + v('email') + '\n\n' + v('message');
+      try { sessionStorage.setItem('dv-req', txt); } catch (err) {}
+      window.location.href = './thanks.html';
     });
   }
-  d.querySelectorAll('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
+  var req = null; try { req = sessionStorage.getItem('dv-req'); } catch (err) {}
+  var thReq = d.querySelector('[data-th-req]');
+  if (thReq && req) {
+    d.querySelector('[data-th-h]').textContent = 'Richiesta pronta.';
+    d.querySelector('[data-th-p]').textContent = 'Ultimo passo: inviatela con un tocco, su WhatsApp o per email.';
+    thReq.textContent = req; thReq.hidden = false;
+    d.querySelector('[data-th-wa]').href = 'https://wa.me/393518231763?text=' + encodeURIComponent(req);
+    d.querySelector('[data-th-mail]').href = 'mailto:venicegiuseppe15@gmail.com?subject=' + encodeURIComponent('Richiesta sopralluogo') + '&body=' + encodeURIComponent(req);
+  }
+    d.querySelectorAll('[data-year]').forEach(function (y) { y.textContent = new Date().getFullYear(); });
 
   /* GSAP signature scene (catalogue 5, layered wall section): pinned; scroll builds a partition wall
      layer by layer (brick, metal studs, plasterboard, skim and paint), each layer stopping short of the last
      so the finished wall reads as a cutaway. */
   function start() {
-    if (reduce || !window.gsap || !window.ScrollTrigger) return;
+    if (reduce || !window.gsap || !d.querySelector('.scene') || !window.ScrollTrigger) return;
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
     html.classList.add('st-on');
